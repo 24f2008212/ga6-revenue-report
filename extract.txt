@@ -1,0 +1,22 @@
+Extraction notes for the interactive daily-revenue chart.
+
+1. Open the personal chart from the GA6 question "The chart without a CSV" while the window is open. The page shows an assignment id and date buttons D01–D12.
+2. Do not use the axis tick labels. Those are coarse buckets (about 5,000 USD per chart step). The page states that exact whole-dollar values appear only when a point is hovered, clicked, or chosen with a date button.
+3. For each date button, read the tooltip image. Each image is a small grayscale PNG of five digits. Decode the PNG (8-bit grayscale, filter reconstruction) and read the glyphs left to right. Digit "1" is a narrow column; 0, 2, 3, 4, 5, 6, 7, 8, and 9 have distinct outlines.
+4. Check each integer against its chart bucket. The plotted bucket is round(revenue / 5000), so a misread digit (for example 8 vs 0 or 6 vs 5) disagrees with the point height.
+5. Write report.json with assignment set to the id printed on the chart and values set to those twelve integers. Do not include sign-in links, tokens, or a student email.
+
+Readings checked against buckets:
+
+D01 58086 bucket 12
+D02 38069 bucket 8
+D03 48234 bucket 10
+D04 91057 bucket 18
+D05 59590 bucket 12
+D06 41308 bucket 8
+D07 35815 bucket 7
+D08 72703 bucket 15
+D09 93639 bucket 19
+D10 66010 bucket 13
+D11 65680 bucket 13
+D12 70963 bucket 14
